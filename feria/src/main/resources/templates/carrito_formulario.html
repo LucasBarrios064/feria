@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Carrito Formulario</title>
+  </head>
+  <body>
+    <nav th:replace="fragments/navbar :: navbar"></nav>
+    <h1
+      th:text="${carrito.id == null ? 'Nuevo Carrito' : 'Editar Carrito'}"
+    ></h1>
+
+    <form th:action="@{/carritos}" th:object="${carrito}" method="post">
+      <input type="hidden" th:field="*{id}" />
+      <div th:if="${error}" class="alert alert-danger">
+        <p th:text="${error}"></p>
+      </div>
+
+      <label>Nombre:</label>
+      <input type="text" th:field="*{nombreCarrito}" required /><br />
+
+      <label>Apellido:</label>
+      <input type="text" th:field="*{apellidoCarrito}" required /><br />
+
+      <label>DNI:</label>
+      <input type="text" th:field="*{dniCarrito}" required /><br />
+
+      <label>Nombre del Emprendimiento:</label>
+      <input type="text" th:field="*{emprendimiento}" /><br />
+
+      <label>Descripcion:</label>
+      <input type="text" th:field="*{descripcion}" /><br />
+
+      <label>Numero de telefono:</label>
+      <input type="text" th:field="*{celularCarrito}" /><br />
+
+      <label>Email:</label>
+      <input type="email" th:field="*{emailCarrito}" /><br />
+
+      <label>Necesita conexion con agua:</label>
+      <input type="checkbox" th:field="*{agua}" /><br />
+      <label>Necesita conexion electrica:</label>
+      <input type="checkbox" th:field="*{eElectrica}" /><br />
+      <label>Necesita conexion a gas:</label>
+      <input type="checkbox" th:field="*{gas}" /><br />
+
+      <label>Numero de Libreta Sanitaria</label>
+      <input type="number" th:field="*{libretaS}" /><br />
+      <label>Numero de Habilitacion Municipal</label>
+      <input type="number" th:field="*{habilitacionM}" /><br />
+
+      <button type="submit">Guardar</button>
+      <button type="button" onclick="window.history.back()">Cancelar</button>
+    </form>
+
+    <a href="/carritos">Volver a la lista</a>
+  </body>
+</html>

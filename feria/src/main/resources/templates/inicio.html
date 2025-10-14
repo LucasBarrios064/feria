@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Menú Principal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="navbar">
+        <p>
+          Sesión iniciada como:
+          <span th:text="${session.usuarioLogueado.nombreUsuario}"
+            >Invitado</span
+          >
+        </p>
+        <a href="/logout">Cerrar sesión</a>
+      </div>
+    </nav>
+    <h1>
+      Bienvenido, <span th:text="${usuario.nombreUsuario}">Usuario</span>!
+    </h1>
+    <li>
+      <ul>
+        <a th:href="@{/feriantes}">Gestion Feriantes</a>
+      </ul>
+      <ul>
+        <a th:href="@{/carritos}">Gestion Carritos</a>
+      </ul>
+      <ul>
+        <a th:href="@{/comite}">Gestion Comite</a>
+      </ul>
+      <ul>
+        <a th:href="@{/documentos/listar}">Mis Documentos</a>
+      </ul>
+      <ul>
+        <a th:href="@{/mensajes}">Mensajes</a>
+      </ul>
+    </li>
+    <div class="contenido">
+      <h3>Selecciona una opción del menú</h3>
+    </div>
+  </body>
+</html>
