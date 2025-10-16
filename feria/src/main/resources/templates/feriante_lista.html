@@ -1,45 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <title>Lista de Feriantes</title>
-  </head>
-  <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
-    <h1>Lista de Feriantes</h1>
-    <a href="/feriantes/nuevo">➕Agregar Feriante</a>
-    <table border="1">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nombre</th>
-          <th>Apellido</th>
-          <th>DNI</th>
-          <th>Teléfono</th>
-          <th>Email</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr th:each="feriante : ${feriantes}">
-          <td th:text="${feriante.id}"></td>
-          <td th:text="${feriante.nombreFeriante}"></td>
-          <td th:text="${feriante.apellidoFeriante}"></td>
-          <td th:text="${feriante.dniFeriante}"></td>
-          <td th:text="${feriante.celularFeriante}"></td>
-          <td th:text="${feriante.emailFeriante}"></td>
-          <td>
-            <a th:href="@{/feriantes/detalle/{id}(id=${feriante.id})}"
-              >👁️ Ver</a
-            >
-            <a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}">
-              ✏️Editar</a
-            >
-            |
-            <a th:href="@{/feriantes/eliminar/{id}(id=${feriante.id})}"
-              >❌Eliminar</a
-            >
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </body>
+	<head>
+		<title>Lista de Feriantes</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1>Lista de Feriantes</h1>
+		<a href="/feriantes/nuevo">➕Agregar Feriante</a>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Nombre</th>
+					<th>Apellido</th>
+					<th>DNI</th>
+					<th>Teléfono</th>
+					<th>Email</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="feriante : ${feriantes}">
+					<td th:text="${feriante.id}"></td>
+					<td th:text="${feriante.nombreFeriante}"></td>
+					<td th:text="${feriante.apellidoFeriante}"></td>
+					<td th:text="${feriante.dniFeriante}"></td>
+					<td th:text="${feriante.celularFeriante}"></td>
+					<td th:text="${feriante.emailFeriante}"></td>
+					<td>
+						<a th:href="@{/feriantes/detalle/{id}(id=${feriante.id})}">👁️ Ver</a>
+						<a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}"> ✏️Editar</a>
+						<a th:href="@{/feriantes/eliminar/{id}(id=${feriante.id})}">❌Eliminar</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</body>
 </html>

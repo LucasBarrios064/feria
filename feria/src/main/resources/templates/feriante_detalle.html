@@ -1,46 +1,42 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Detalle Feriante</title>
-  </head>
-  <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
-    <h1>Detalle del Feriante</h1>
-    <p><strong>ID:</strong> <span th:text="${feriante.id}"></span></p>
-    <p>
-      <strong>Nombre:</strong>
-      <span th:text="${feriante.nombreFeriante}"></span>
-    </p>
-    <p>
-      <strong>Apellido:</strong>
-      <span th:text="${feriante.apellidoFeriante}"></span>
-    </p>
-    <p><strong>DNI:</strong> <span th:text="${feriante.dniFeriante}"></span></p>
-    <p>
-      <strong>Celular:</strong>
-      <span th:text="${feriante.celularFeriante}"></span>
-    </p>
-    <p>
-      <strong>Email:</strong> <span th:text="${feriante.emailFeriante}"></span>
-    </p>
-    <p>
-      <strong>Emprendimiento:</strong>
-      <span th:text="${feriante.emprendimiento}"></span>
-    </p>
-    <p>
-      <strong>Categoría:</strong> <span th:text="${feriante.categoria}"></span>
-    </p>
-    <p>
-      <strong>Comité:</strong>
-      <span th:text="${feriante.comite ? 'Sí' : 'No'}"></span>
-    </p>
-    <p>
-      <strong>Puesto asignado:</strong>
-      <span th:text="${feriante.puesto ? 'Sí' : 'No'}"></span>
-    </p>
+	<head>
+		<meta charset="UTF-8" />
+		<title>Detalle Feriante</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1>Detalle del Feriante</h1>
+		<p><strong>ID:</strong> <span th:text="${feriante.id}"></span></p>
+		<p>
+			<strong>Nombre:</strong>
+			<span th:text="${feriante.nombreFeriante}"></span>
+		</p>
+		<p>
+			<strong>Apellido:</strong>
+			<span th:text="${feriante.apellidoFeriante}"></span>
+		</p>
+		<p><strong>DNI:</strong> <span th:text="${feriante.dniFeriante}"></span></p>
+		<p>
+			<strong>Celular:</strong>
+			<span th:text="${feriante.celularFeriante}"></span>
+		</p>
+		<p><strong>Email:</strong> <span th:text="${feriante.emailFeriante}"></span></p>
+		<p>
+			<strong>Emprendimiento:</strong>
+			<span th:text="${feriante.emprendimiento}"></span>
+		</p>
+		<p><strong>Categoría:</strong> <span th:text="${feriante.categoria}"></span></p>
+		<p>
+			<strong>Comité:</strong>
+			<span th:text="${feriante.comite ? 'Sí' : 'No'}"></span>
+		</p>
+		<p>
+			<strong>Puesto asignado:</strong>
+			<span th:text="${feriante.puesto ? 'Sí' : 'No'}"></span>
+		</p>
 
-    <a th:href="@{/feriantes}">Volver al listado</a>
-    <a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}">Editar</a>
-  </body>
+		<a th:href="@{/feriantes}">Volver al listado</a>
+		<a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}">Editar</a>
+	</body>
 </html>

@@ -1,41 +1,41 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Gestión del Comité</title>
-  </head>
-  <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
-    <h1>Gestión del Comité</h1>
+	<head>
+		<meta charset="UTF-8" />
+		<title>Gestión del Comité</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1>Gestión del Comité</h1>
 
-    <form th:action="@{/comite}" method="get">
-      <input
-        type="text"
-        name="buscar"
-        placeholder="Buscar por DNI, Nombre o Apellido"
-        th:value="${buscar}"
-      />
-      <button type="submit">Buscar</button>
-    </form>
+		<form th:action="@{/comite}" method="get">
+			<input
+				type="text"
+				name="buscar"
+				placeholder="Buscar por DNI, Nombre o Apellido"
+				th:value="${buscar}"
+			/>
+			<button type="submit">Buscar</button>
+		</form>
 
-    <h2>Feriantes en Comité</h2>
-    <ul>
-      <li th:each="feriante : ${feriantesComite}">
-        <span
-          th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante} + ' DNI:' + ${feriante.dniFeriante}"
-        ></span>
-        <a th:href="@{/comite/quitar/{id}(id=${feriante.id})}">❌ Quitar</a>
-      </li>
-    </ul>
+		<h2>Feriantes en Comité</h2>
+		<ul>
+			<li th:each="feriante : ${feriantesComite}">
+				<span
+					th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante} + ' DNI:' + ${feriante.dniFeriante}"
+				></span>
+				<a th:href="@{/comite/quitar/{id}(id=${feriante.id})}">❌ Quitar</a>
+			</li>
+		</ul>
 
-    <h2>Otros Feriantes</h2>
-    <ul>
-      <li th:each="feriante : ${otrosFeriantes}">
-        <span
-          th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante}+ ' DNI:' + ${feriante.dniFeriante}"
-        ></span>
-        <a th:href="@{/comite/agregar/{id}(id=${feriante.id})}">✅ Agregar</a>
-      </li>
-    </ul>
-  </body>
+		<h2>Otros Feriantes</h2>
+		<ul>
+			<li th:each="feriante : ${otrosFeriantes}">
+				<span
+					th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante}+ ' DNI:' + ${feriante.dniFeriante}"
+				></span>
+				<a th:href="@{/comite/agregar/{id}(id=${feriante.id})}">✅ Agregar</a>
+			</li>
+		</ul>
+	</body>
 </html>

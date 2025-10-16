@@ -1,47 +1,45 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <title>Nuevo Feriante</title>
-  </head>
-  <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
-    <h1
-      th:text="${feriante.id == null ? 'Nuevo Feriante' : 'Editar Feriante'}"
-    ></h1>
+	<head>
+		<title>Nuevo Feriante</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1 th:text="${feriante.id == null ? 'Nuevo Feriante' : 'Editar Feriante'}"></h1>
 
-    <form th:action="@{/feriantes}" th:object="${feriante}" method="post">
-      <input type="hidden" th:field="*{id}" />
-      <label>Nombre:</label>
-      <input type="text" th:field="*{nombreFeriante}" required /><br />
+		<form th:action="@{/feriantes}" th:object="${feriante}" method="post">
+			<input type="hidden" th:field="*{id}" />
+			<label>Nombre:</label>
+			<input type="text" th:field="*{nombreFeriante}" required /><br />
 
-      <label>Apellido:</label>
-      <input type="text" th:field="*{apellidoFeriante}" required /><br />
+			<label>Apellido:</label>
+			<input type="text" th:field="*{apellidoFeriante}" required /><br />
 
-      <label>DNI:</label>
-      <input type="text" th:field="*{dniFeriante}" required /><br />
+			<label>DNI:</label>
+			<input type="text" th:field="*{dniFeriante}" required /><br />
 
-      <label>Nombre del Emprendimiento:</label>
-      <input type="text" th:field="*{emprendimiento}" /><br />
+			<label>Nombre del Emprendimiento:</label>
+			<input type="text" th:field="*{emprendimiento}" /><br />
 
-      <label>Categoria:</label>
-      <input type="text" th:field="*{categoria}" /><br />
+			<label>Categoria:</label>
+			<input type="text" th:field="*{categoria}" /><br />
 
-      <label>Numero de telefono:</label>
-      <input type="text" th:field="*{celularFeriante}" /><br />
+			<label>Numero de telefono:</label>
+			<input type="text" th:field="*{celularFeriante}" /><br />
 
-      <label>Email:</label>
-      <input type="email" th:field="*{emailFeriante}" /><br />
+			<label>Email:</label>
+			<input type="email" th:field="*{emailFeriante}" /><br />
 
-      <label>Tiene puesto asignado:</label>
-      <input type="checkbox" th:field="*{puesto}" /><br />
+			<label>Tiene puesto asignado:</label>
+			<input type="checkbox" th:field="*{puesto}" /><br />
 
-      <label>Forma parte del comite:</label>
-      <input type="checkbox" th:field="*{comite}" /><br />
+			<label>Forma parte del comite:</label>
+			<input type="checkbox" th:field="*{comite}" /><br />
 
-      <button type="submit">Guardar</button>
-      <button type="button" onclick="window.history.back()">Cancelar</button>
-    </form>
+			<button type="submit">Guardar</button>
+			<button type="button" onclick="window.history.back()">Cancelar</button>
+		</form>
 
-    <a href="/feriantes">Volver a la lista</a>
-  </body>
+		<a href="/feriantes">Volver a la lista</a>
+	</body>
 </html>

@@ -1,43 +1,38 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <title>Lista de Carritos</title>
-  </head>
-  <body>
-    <nav th:replace="fragments/navbar :: navbar"></nav>
-    <h1>Lista de Carritos</h1>
-    <a href="/carritos/nuevo">➕Agregar Carrito</a>
-    <table border="1">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Nombre</th>
-          <th>Apellido</th>
-          <th>DNI</th>
-          <th>Teléfono</th>
-          <th>Email</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr th:each="carrito : ${carritos}">
-          <td th:text="${carrito.id}"></td>
-          <td th:text="${carrito.nombreCarrito}"></td>
-          <td th:text="${carrito.apellidoCarrito}"></td>
-          <td th:text="${carrito.dniCarrito}"></td>
-          <td th:text="${carrito.celularCarrito}"></td>
-          <td th:text="${carrito.emailCarrito}"></td>
-          <td>
-            <a th:href="@{/carritos/detalle/{id}(id=${carrito.id})}">👁️ Ver</a>
-            <a th:href="@{/carritos/editar/{id}(id=${carrito.id})}">
-              ✏️Editar</a
-            >
-            |
-            <a th:href="@{/carritos/eliminar/{id}(id=${carrito.id})}"
-              >❌Eliminar</a
-            >
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </body>
+	<head>
+		<title>Lista de Carritos</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1>Lista de Carritos</h1>
+		<a href="/carritos/nuevo">➕Agregar Carrito</a>
+		<table border="1">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Nombre</th>
+					<th>Apellido</th>
+					<th>DNI</th>
+					<th>Teléfono</th>
+					<th>Email</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="carrito : ${carritos}">
+					<td th:text="${carrito.id}"></td>
+					<td th:text="${carrito.nombreCarrito}"></td>
+					<td th:text="${carrito.apellidoCarrito}"></td>
+					<td th:text="${carrito.dniCarrito}"></td>
+					<td th:text="${carrito.celularCarrito}"></td>
+					<td th:text="${carrito.emailCarrito}"></td>
+					<td>
+						<a th:href="@{/carritos/detalle/{id}(id=${carrito.id})}">👁️ Ver</a>
+						<a th:href="@{/carritos/editar/{id}(id=${carrito.id})}"> ✏️Editar</a>
+						<a th:href="@{/carritos/eliminar/{id}(id=${carrito.id})}">❌Eliminar</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</body>
 </html>
