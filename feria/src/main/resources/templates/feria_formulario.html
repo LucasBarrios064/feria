@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<title th:text="${feria.id != null} ? 'Editar Feria' : 'Nueva Feria'">Feria</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
+		<style>
+			.entretenimiento-form {
+				border: 1px solid #ccc;
+				padding: 10px;
+				margin-bottom: 10px;
+				border-radius: 8px;
+				background-color: #f9f9f9;
+			}
+			.hidden {
+				display: none;
+			}
+			button {
+				margin-top: 10px;
+				padding: 5px 10px;
+			}
+			.form-section {
+				margin-bottom: 15px;
+			}
+		</style>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h1 th:text="${feria.id != null} ? 'Editar Feria' : 'Crear Nueva Feria'"></h1>
+
+		<form th:action="@{/ferias/guardar}" th:object="${feria}" method="post">
+			<input type="hidden" th:field="*{id}" />
+
+			<div class="form-section">
+				<label for="titulo">Título:</label>
+				<input type="text" id="titulo" th:field="*{titulo}" required />
+			</div>
+
+			<div class="form-section">
+				<label>Feriantes:</label><br />
+				<input type="text" id="buscadorFeriantes" placeholder="Buscar feriante..." />
+				<div id="listaFeriantes">
+					<div th:each="feriante : ${feriantes}">
+						<label>
+							<input
+								type="checkbox"
+								name="ferianteIds"
+								th:value="${feriante.id}"
+								th:checked="${feria.feriantes.contains(feriante)}"
+							/>
+							<span th:text="${feriante.nombreFeriante}"></span> </label
+						><br />
+					</div>
+				</div>
+			</div>
+
+			<div class="form-section">
+				<label>Carritos:</label><br />
+				<input type="text" id="buscadorCarritos" placeholder="Buscar carrito..." />
+				<div id="listaCarritos">
+					<div th:each="carrito : ${carritos}">
+						<label>
+							<input
+								type="checkbox"
+								name="carritoIds"
+								th:value="${carrito.id}"
+								th:checked="${feria.carritos.contains(carrito)}"
+							/>
+							<span th:text="${carrito.nombreCarrito}"></span> </label
+						><br />
+					</div>
+				</div>
+			</div>
+
+			<div class="form-section">
+				<label for="gastos">Gastos:</label>
+				<input type="number" id="gastos" th:field="*{gastos}" step="0.01" />
+			</div>
+
+			<div class="form-section">
+				<label for="fecha">Fecha:</label>
+				<input type="date" id="fecha" th:field="*{fecha}" required />
+			</div>
+
+			<div class="form-section">
+				<label for="horaInicio">Hora de inicio:</label>
+				<input type="time" id="horaInicio" th:field="*{horaInicio}" required />
+			</div>
+
+			<div class="form-section">
+				<label for="horaFin">Hora de fin:</label>
+				<input type="time" id="horaFin" th:field="*{horaFin}" required />
+			</div>
+
+			<div class="form-section">
+				<label for="ubicacion">Ubicación:</label>
+				<input type="text" id="ubicacion" th:field="*{ubicacion}" required />
+			</div>
+
+			<div class="form-section">
+				<label>
+					<input type="checkbox" id="sinEntretenimiento" /> Sin entretenimiento
+				</label>
+			</div>
+
+			<div id="entretenimientosContainer">
+				<h3>Entretenimientos</h3>
+				<div id="formulariosEntretenimiento">
+					<!-- Si está editando, mostrar los entretenimientos actuales -->
+					<div th:each="ent, stat : *{entretenimientos}" class="entretenimiento-form">
+						<label>Nombre:</label>
+						<input
+							type="text"
+							th:field="*{entretenimientos[__${stat.index}__].nombre}"
+							required
+						/><br />
+						<label>Precio:</label>
+						<input
+							type="number"
+							step="0.01"
+							th:field="*{entretenimientos[__${stat.index}__].precio}"
+							required
+						/><br />
+						<label>Hora Inicio:</label>
+						<input
+							type="time"
+							th:field="*{entretenimientos[__${stat.index}__].horaInicio}"
+							required
+						/><br />
+						<label>Hora Fin:</label>
+						<input
+							type="time"
+							th:field="*{entretenimientos[__${stat.index}__].horaFin}"
+							required
+						/><br />
+						<button type="button" class="eliminarEntretenimiento">Eliminar</button>
+					</div>
+				</div>
+				<button type="button" id="agregarEntretenimiento">
+					Añadir otro entretenimiento
+				</button>
+			</div>
+
+			<br />
+			<button type="submit">Guardar</button>
+			<a th:href="@{/ferias}">Cancelar</a>
+		</form>
+
+		<script>
+			const sinEntretenimientoCheckbox = document.getElementById('sinEntretenimiento');
+			const entretenimientosContainer = document.getElementById('entretenimientosContainer');
+
+			sinEntretenimientoCheckbox.addEventListener('change', function () {
+				entretenimientosContainer.style.display = this.checked ? 'none' : 'block';
+			});
+
+			const agregarBtn = document.getElementById('agregarEntretenimiento');
+			const formulariosContainer = document.getElementById('formulariosEntretenimiento');
+
+			// 🔹 Agrega nuevos formularios dinámicos para entretenimientos
+			agregarBtn.addEventListener('click', () => {
+				const index = formulariosContainer.children.length;
+				const form = document.createElement('div');
+				form.classList.add('entretenimiento-form');
+				form.innerHTML = `
+            <label>Nombre:</label>
+            <input type="text" name="entretenimientos[${index}].nombre" required><br>
+            <label>Precio:</label>
+            <input type="number" step="0.01" name="entretenimientos[${index}].precio" required><br>
+            <label>Hora Inicio:</label>
+            <input type="time" name="entretenimientos[${index}].horaInicio" required><br>
+            <label>Hora Fin:</label>
+            <input type="time" name="entretenimientos[${index}].horaFin" required><br>
+            <button type="button" class="eliminarEntretenimiento">Eliminar</button>
+        `;
+				formulariosContainer.appendChild(form);
+
+				// Eliminar formulario de entretenimiento
+				form.querySelector('.eliminarEntretenimiento').addEventListener('click', () => {
+					form.remove();
+				});
+			});
+
+			// 🔍 Buscadores
+			document.getElementById('buscadorFeriantes').addEventListener('keyup', function () {
+				const filtro = this.value.toLowerCase();
+				document.querySelectorAll('#listaFeriantes label').forEach((el) => {
+					el.style.display = el.textContent.toLowerCase().includes(filtro) ? '' : 'none';
+				});
+			});
+
+			document.getElementById('buscadorCarritos').addEventListener('keyup', function () {
+				const filtro = this.value.toLowerCase();
+				document.querySelectorAll('#listaCarritos label').forEach((el) => {
+					el.style.display = el.textContent.toLowerCase().includes(filtro) ? '' : 'none';
+				});
+			});
+		</script>
+	</body>
+</html>

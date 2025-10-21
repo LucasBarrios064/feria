@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Detalle Feria</title>
+		<meta charset="UTF-8" />
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h2 th:text="'Feria: ' + ${feria.titulo}"></h2>
+		<p><strong>Fecha:</strong> <span th:text="${feria.fecha}"></span></p>
+		<p><strong>Hora Inicio:</strong> <span th:text="${feria.horaInicio}"></span></p>
+		<p><strong>Hora Fin:</strong> <span th:text="${feria.horaFin}"></span></p>
+		<p><strong>Ubicación:</strong> <span th:text="${feria.ubicacion}"></span></p>
+		<p><strong>Gastos:</strong> <span th:text="${feria.gastos}"></span></p>
+
+		<h3>Feriantes</h3>
+		<ul>
+			<li th:each="f : ${feria.feriantes}" th:text="${f.nombreFeriante}"></li>
+		</ul>
+
+		<h3>Carritos</h3>
+		<ul>
+			<li th:each="c : ${feria.carritos}" th:text="${c.nombreCarrito}"></li>
+		</ul>
+
+		<h3>Entretenimientos</h3>
+		<ul>
+			<li th:each="e : ${feria.entretenimientos}">
+				<span th:text="${e.nombre}"></span> - $ <span th:text="${e.precio}"></span> (<span
+					th:text="${e.horaInicio}"
+				></span>
+				a <span th:text="${e.horaFin}"></span>)
+			</li>
+		</ul>
+
+		<a th:href="@{/ferias}">Volver</a>
+	</body>
+</html>

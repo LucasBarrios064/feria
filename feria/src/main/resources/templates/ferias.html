@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Ferias</title>
+	</head>
+	<body>
+		<nav th:replace="fragments/navbar :: navbar"></nav>
+		<h2>Listado de Ferias</h2>
+		<a th:href="@{/ferias/nueva}">Crear nueva feria</a>
+		<table border="1">
+			<tr>
+				<th>Título</th>
+				<th>Fecha</th>
+				<th>Ubicación</th>
+				<th>Acciones</th>
+			</tr>
+			<tr th:each="f : ${ferias}">
+				<td th:text="${f.titulo}"></td>
+				<td th:text="${f.fecha}"></td>
+				<td th:text="${f.ubicacion}"></td>
+				<td>
+					<a
+						th:href="@{/ferias/eliminar/{id}(id=${f.id})}"
+						onclick="return confirm('¿Eliminar esta feria?');"
+						>Eliminar</a
+					>
+					<a th:href="@{/ferias/detalle/{id}(id=${f.id})}">👁️ Ver</a>
+					<a th:href="@{/ferias/editar/{id}(id=${f.id})}"> ✏️Editar</a>
+				</td>
+			</tr>
+		</table>
+	</body>
+</html>

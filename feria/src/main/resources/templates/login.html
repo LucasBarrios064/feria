@@ -3,11 +3,13 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Login</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
-		<h1>Iniciar Sesión</h1>
 
-		<form th:action="@{/login}" method="post">
+	<body class="bodyL">
+		<h1 class="tituloL">Iniciar Sesión</h1>
+
+		<form class="formL" th:action="@{/login}" method="post">
 			<label>Usuario:</label>
 			<input type="text" name="nombreUsuario" required /><br />
 
