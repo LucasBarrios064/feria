@@ -48,7 +48,11 @@
 								th:value="${feriante.id}"
 								th:checked="${feria.feriantes.contains(feriante)}"
 							/>
-							<span th:text="${feriante.nombreFeriante}"></span> </label
+							<span th:text="${feriante.nombreFeriante}"></span>
+							<span th:text=" ${feriante.apellidoFeriante} "></span>
+							<span
+								th:text="--------  + ' ' +${feriante.emprendimiento}"
+							></span> </label
 						><br />
 					</div>
 				</div>
@@ -66,7 +70,11 @@
 								th:value="${carrito.id}"
 								th:checked="${feria.carritos.contains(carrito)}"
 							/>
-							<span th:text="${carrito.nombreCarrito}"></span> </label
+							<span th:text="${carrito.nombreCarrito}"></span>
+							<span th:text=" ${carrito.apellidoCarrito} "></span>
+							<span
+								th:text="--------  + ' ' + ${carrito.emprendimiento}"
+							></span> </label
 						><br />
 					</div>
 				</div>

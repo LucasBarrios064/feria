@@ -34,7 +34,7 @@ public class FeriaController {
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("ferias", feriaService.listarFerias());
-        return "ferias";
+        return "feria_lista";
     }
 
     // FORMULARIO NUEVA FERIA
