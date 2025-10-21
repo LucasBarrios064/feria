@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
+		<meta charset="UTF-8" />
 		<title>Ferias</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
 	<body>
 		<nav th:replace="fragments/navbar :: navbar"></nav>
@@ -18,7 +20,7 @@
 				<td th:text="${f.titulo}"></td>
 				<td th:text="${f.fecha}"></td>
 				<td th:text="${f.ubicacion}"></td>
-				<td>
+				<td class="botones">
 					<a
 						th:href="@{/ferias/eliminar/{id}(id=${f.id})}"
 						onclick="return confirm('¿Eliminar esta feria?');"

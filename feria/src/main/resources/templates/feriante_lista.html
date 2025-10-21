@@ -2,8 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<title>Lista de Feriantes</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<h1>Lista de Feriantes</h1>
 		<a href="/feriantes/nuevo">➕Agregar Feriante</a>

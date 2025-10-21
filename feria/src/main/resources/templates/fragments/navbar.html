@@ -2,16 +2,20 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8" />
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
 	<body>
-		<nav th:fragment="navbar">
-			<a th:href="@{/inicio}">Inicio 🏠</a>
-			<a th:href="@{/feriantes}">Gestion Feriantes🙂</a>
-			<a th:href="@{/carritos}">Gestion Carritos🍔</a>
-			<a th:href="@{/comite}">Gestion Comite⚖️</a>
-			<a th:href="@{/ferias}">Gestionar Ferias🎪</a>
-			<a th:href="@{/documentos/listar}">Mis Documentos📂</a>
-			<a th:href="@{/mensajes}">Mensajes📩</a>
+		<nav class="navbarF" th:fragment="navbar">
+			<div class="logo">Feria Artesanal</div>
+			<ul>
+				<li><a th:href="@{/inicio}">Inicio 🏠</a></li>
+				<li><a th:href="@{/feriantes}">Gestión Feriantes 🙂</a></li>
+				<li><a th:href="@{/carritos}">Gestión Carritos 🍔</a></li>
+				<li><a th:href="@{/ferias}">Gestionar Ferias 🎪</a></li>
+				<li><a th:href="@{/comite}">Gestión Comité ⚖️</a></li>
+				<li><a th:href="@{/documentos/listar}">Mis Documentos 📂</a></li>
+				<li><a th:href="@{/mensajes}">Mensajes 📩</a></li>
+			</ul>
 		</nav>
 	</body>
 </html>
