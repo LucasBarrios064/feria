@@ -6,14 +6,14 @@
 		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
 	<body class="BodyFL">
+		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<div class="container">
-			<nav th:replace="fragments/navbar :: navbar"></nav>
-
-			<div class="form-container">
+			<div class="form-container cont-msj">
 				<h2 class="form-title">Enviar Mensajes a Feriantes y Carritos</h2>
 
 				<!-- Form de filtro de búsqueda -->
 				<form th:action="@{/mensajes}" method="get" class="form">
+					<button class="btn-save" type="submit">Buscar</button>
 					<input
 						class="input-field"
 						type="text"
@@ -21,7 +21,6 @@
 						placeholder="Buscar por nombre, apellido o DNI"
 						th:value="${filtro}"
 					/>
-					<button class="btn-submit" type="submit">Buscar</button>
 				</form>
 
 				<!-- Form principal -->
@@ -36,13 +35,6 @@
 							<input type="checkbox" name="enviarSms" />
 							SMS
 						</label>
-					</div>
-
-					<h3 class="form-subtitle">Mensaje</h3>
-					<textarea class="textarea-field" name="mensaje" rows="4" required></textarea>
-
-					<div class="btn-container">
-						<button class="btn-submit" type="submit">Enviar Mensajes</button>
 					</div>
 
 					<h3 class="form-subtitle">Feriantes</h3>
@@ -71,6 +63,19 @@
 								th:text="${c.nombreCarrito + ' ' + c.apellidoCarrito + ' (' + c.dniCarrito + ')' + ' | Cel: ' + c.celularCarrito + ' | Email: ' + c.emailCarrito}"
 							></span>
 						</label>
+					</div>
+					<div class="separar">
+						<h3 class="form-subtitle">Mensaje</h3>
+						<textarea
+							class="textarea-field"
+							name="mensaje"
+							rows="4"
+							required
+						></textarea>
+
+						<div class="btn-container">
+							<button class="btn-save" type="submit">Enviar Mensajes</button>
+						</div>
 					</div>
 				</form>
 			</div>

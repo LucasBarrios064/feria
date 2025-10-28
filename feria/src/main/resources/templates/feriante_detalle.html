@@ -35,7 +35,7 @@
 			</div>
 
 			<div class="detalle-acciones">
-				<a class="btn-cancel" th:href="@{/feriantes}">Volver</a>
+				<a class="btn-cancel" onclick="window.history.back()">Volver</a>
 				<a class="btn-save" th:href="@{/feriantes/editar/{id}(id=${feriante.id})}"
 					>Editar</a
 				>

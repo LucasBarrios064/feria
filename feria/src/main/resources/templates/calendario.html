@@ -13,16 +13,16 @@
 		<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
 	</head>
 
-	<body class="BodyFL">
+	<body class="BodyFL noBck">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 
-		<div class="form-container">
+		<div class="calendario-container">
 			<h1 class="form-title">Calendario de Ferias 🗓</h1>
 
 			<div id="calendar" class="calendarFC"></div>
 
-			<div class="btn-container">
-				<a class="btnCancelarFC" th:href="@{/ferias}">Volver</a>
+			<div class="btn-container separar">
+				<a class="btn-cancel" th:href="@{/ferias}">Volver</a>
 			</div>
 		</div>
 
@@ -33,7 +33,16 @@
 				let calendar = new FullCalendar.Calendar(calendarEl, {
 					initialView: 'dayGridMonth',
 					locale: 'es',
-					events: '/ferias/api/eventos',
+					events: function (fetchInfo, successCallback, failureCallback) {
+						let start = fetchInfo.startStr;
+						let end = fetchInfo.endStr;
+
+						fetch(`/ferias/api/eventos?start=${start}&end=${end}`)
+							.then((response) => response.json())
+							.then((data) => successCallback(data))
+							.catch((error) => failureCallback(error));
+					},
+
 					eventClick: function (info) {
 						window.location.href = '/ferias/detalle/' + info.event.id;
 					},

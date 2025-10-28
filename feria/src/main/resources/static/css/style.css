@@ -8,12 +8,11 @@
 .navbarF {
   width: 100%;
   background: rgba(35, 121, 12, 0.9);
-  backdrop-filter: blur(8px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 40px;
+  padding: 15px 10px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -31,14 +30,14 @@
 .navbarF ul {
   list-style: none;
   display: flex;
-  gap: 25px;
+  gap: 15px;
 }
 
 .navbarF ul li a {
   text-decoration: none;
   color: #fff;
   font-weight: 500;
-  padding: 8px 12px;
+  padding: 15px 7px;
   border-radius: 6px;
   transition: all 0.3s ease;
 }
@@ -84,6 +83,7 @@
   background-position: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #fff;
+  background-attachment: scroll;
 }
 
 /* Título */
@@ -433,7 +433,6 @@
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 0 12px rgba(0,0,0,0.15);
-    animation: fadeIn 0.6s ease-in-out;
 }
 
 /* CAJA DEL FORM */
@@ -554,19 +553,6 @@
 .separar{
   margin: 40px 0px;
 }
-
-/* Contenedor del calendario */
-.calendarFC {
-  width: 100%;
-  max-width: 900px;
-  margin: 20px auto;
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
-}
-
-
 
 /* DOCUMENTOS */
 .listaDocumentosFC {
@@ -712,4 +698,43 @@
     justify-content: center;
     gap: 12px;
     margin-top: 25px;
+}
+
+.cont-msj{
+  width: 100%;
+}
+.cont-msj h2{
+  text-align: center;
+  text-decoration: underline;
+  text-shadow: #053b00 0 4px 7px;
+}
+.cont-msj .form .input-field{
+  margin: 20px 0px;
+  padding: 7px;
+  width: 40%;
+}
+.titulo-inicio{
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 3px 5px rgba(0, 0, 0, 0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.noBck{
+  background-image:none;
+  background-color: #053b00;
+}
+.calendario-container{
+  width: 70%;
+  background: rgb(36, 121, 12);
+  border-radius: 20px;
+  padding: 20px;
+}
+.calendarFC{
+  width: 100%;
+  height: 70vh;
+  padding: 10px;
+  border-radius: 12px;
 }
