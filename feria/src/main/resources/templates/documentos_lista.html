@@ -3,14 +3,15 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Lista de Documentos</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<h1>📂 Documentos Subidos</h1>
 
 		<form th:action="@{/documentos/subir}" method="post" enctype="multipart/form-data">
 			<input type="file" name="archivo" required />
-			<button type="submit">Subir</button>
+			<button class="btnAgr" type="submit">Subir</button>
 		</form>
 
 		<p th:if="${mensaje}" th:text="${mensaje}" style="color: green"></p>

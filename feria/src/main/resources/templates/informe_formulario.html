@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Generar Informe</title>
+	</head>
+	<body>
+		<h1>Generar Informe de Ferias</h1>
+
+		<form th:action="@{/informes/generar}" method="post">
+			<label>Desde:</label>
+			<input type="date" name="fechaDesde" required />
+			<br />
+			<label>Hasta:</label>
+			<input type="date" name="fechaHasta" required />
+			<br /><br />
+			<button type="submit">Generar Informe</button>
+		</form>
+
+		<a th:href="@{/ferias}">Volver</a>
+	</body>
+</html>

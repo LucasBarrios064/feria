@@ -5,10 +5,11 @@
 		<title>Ferias</title>
 		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<h2>Listado de Ferias</h2>
-		<a th:href="@{/ferias/nueva}">Crear nueva feria</a>
+		<a class="btnAgr" th:href="@{/ferias/nueva}">Crear nueva feria</a>
+		<a th:href="@{/informes}">Generar Informe</a>
 		<table border="1">
 			<tr>
 				<th>Título</th>

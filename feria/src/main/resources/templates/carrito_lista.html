@@ -2,11 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<title>Lista de Carritos</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<h1>Lista de Carritos</h1>
-		<a href="/carritos/nuevo">➕Agregar Carrito</a>
+		<a class="btnAgr" href="/carritos/nuevo">➕Agregar Carrito</a>
 		<table border="1">
 			<thead>
 				<tr>
