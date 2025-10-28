@@ -5,38 +5,59 @@
 		<title>Gestión del Comité</title>
 		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
+
 	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
-		<h1>Gestión del Comité</h1>
 
-		<form th:action="@{/comite}" method="get">
-			<input
-				type="text"
-				name="buscar"
-				placeholder="Buscar por DNI, Nombre o Apellido"
-				th:value="${buscar}"
-			/>
-			<button type="submit">Buscar</button>
-		</form>
+		<div class="container">
+			<h1>Gestión del Comité</h1>
 
-		<h2>Feriantes en Comité</h2>
-		<ul>
-			<li th:each="feriante : ${feriantesComite}">
-				<span
-					th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante} + ' DNI:' + ${feriante.dniFeriante}"
-				></span>
-				<a th:href="@{/comite/quitar/{id}(id=${feriante.id})}">❌ Quitar</a>
-			</li>
-		</ul>
+			<form th:action="@{/comite}" method="get" class="search-form">
+				<input
+					type="text"
+					name="buscar"
+					placeholder="Buscar por DNI, Nombre o Apellido"
+					th:value="${buscar}"
+					class="input-text"
+				/>
+				<button type="submit" class="btn-save">Buscar</button>
+			</form>
 
-		<h2>Otros Feriantes</h2>
-		<ul>
-			<li th:each="feriante : ${otrosFeriantes}">
-				<span
-					th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante}+ ' DNI:' + ${feriante.dniFeriante}"
-				></span>
-				<a th:href="@{/comite/agregar/{id}(id=${feriante.id})}">✅ Agregar</a>
-			</li>
-		</ul>
+			<section>
+				<h2>Feriantes en Comité</h2>
+				<div class="cards">
+					<div class="card" th:each="feriante : ${feriantesComite}">
+						<p
+							class="feriante-info"
+							th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante} + ' - DNI: ' + ${feriante.dniFeriante}"
+						></p>
+						<div class="botones">
+							<a
+								th:href="@{/comite/quitar/{id}(id=${feriante.id})}"
+								class="btn-cancel"
+								>Quitar</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>Otros Feriantes</h2>
+				<div class="cards">
+					<div class="card" th:each="feriante : ${otrosFeriantes}">
+						<p
+							class="feriante-info"
+							th:text="${feriante.nombreFeriante} + ' ' + ${feriante.apellidoFeriante} + ' - DNI: ' + ${feriante.dniFeriante}"
+						></p>
+						<div class="botones">
+							<a th:href="@{/comite/agregar/{id}(id=${feriante.id})}" class="btn-save"
+								>Agregar</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
 	</body>
 </html>

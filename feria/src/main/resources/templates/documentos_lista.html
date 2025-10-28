@@ -5,31 +5,51 @@
 		<title>Lista de Documentos</title>
 		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
+
 	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
-		<h1>📂 Documentos Subidos</h1>
 
-		<form th:action="@{/documentos/subir}" method="post" enctype="multipart/form-data">
-			<input type="file" name="archivo" required />
-			<button class="btnAgr" type="submit">Subir</button>
-		</form>
+		<div class="form-container">
+			<h1 class="form-title">📂 Documentos Subidos</h1>
 
-		<p th:if="${mensaje}" th:text="${mensaje}" style="color: green"></p>
-		<p th:if="${error}" th:text="${error}" style="color: red"></p>
+			<!-- Formulario de carga -->
+			<form
+				class="form-box"
+				th:action="@{/documentos/subir}"
+				method="post"
+				enctype="multipart/form-data"
+			>
+				<input type="file" name="archivo" required />
+				<button class="btn-save" type="submit">Subir</button>
+			</form>
 
-		<h2>Archivos:</h2>
-		<ul>
-			<li th:each="doc : ${documentos}">
-				<strong th:text="${doc.nombre}"></strong> -
-				<a th:href="${doc.url}" target="_blank">Ver</a> |
-				<a th:href="${doc.url}" download>Descargar</a> |
-				<a
-					th:href="@{'/documentos/eliminar/' + ${doc.id}}"
-					onclick="return confirm('¿Seguro que querés eliminar este documento?')"
-				>
-					🗑️ Eliminar
-				</a>
-			</li>
-		</ul>
+			<!-- Mensajes -->
+			<p th:if="${mensaje}" class="alertFC" style="color: green" th:text="${mensaje}"></p>
+			<p th:if="${error}" class="alertFC" style="color: red" th:text="${error}"></p>
+
+			<!-- Lista -->
+			<h2 class="form-title">Archivos:</h2>
+
+			<ul class="listaDocumentosFC">
+				<li th:each="doc : ${documentos}">
+					<span class="nombreArchivoFC" th:text="${doc.nombre}"></span>
+
+					<div class="botones">
+						<a class="btn-sec" th:href="${doc.url}" target="_blank">Ver</a>
+						<a class="btn-save" th:href="${doc.url}" download>Descargar</a>
+						<a
+							class="btn-cancel"
+							th:href="@{'/documentos/eliminar/' + ${doc.id}}"
+							onclick="return confirm('¿Seguro que querés eliminar este documento?')"
+						>
+							Eliminar
+						</a>
+					</div>
+				</li>
+			</ul>
+			<div class="separar">
+				<a class="btn-cancel" th:href="@{/inicio}">Volver</a>
+			</div>
+		</div>
 	</body>
 </html>

@@ -3,36 +3,51 @@
 	<head>
 		<title>Detalle Feria</title>
 		<meta charset="UTF-8" />
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
-		<h2 th:text="'Feria: ' + ${feria.titulo}"></h2>
-		<p><strong>Fecha:</strong> <span th:text="${feria.fecha}"></span></p>
-		<p><strong>Hora Inicio:</strong> <span th:text="${feria.horaInicio}"></span></p>
-		<p><strong>Hora Fin:</strong> <span th:text="${feria.horaFin}"></span></p>
-		<p><strong>Ubicación:</strong> <span th:text="${feria.ubicacion}"></span></p>
-		<p><strong>Gastos:</strong> <span th:text="${feria.gastos}"></span></p>
 
-		<h3>Feriantes</h3>
-		<ul>
-			<li th:each="f : ${feria.feriantes}" th:text="${f.nombreFeriante}"></li>
-		</ul>
+		<div class="detalle-container">
+			<h2 th:text="'Feria: ' + ${feria.titulo}"></h2>
 
-		<h3>Carritos</h3>
-		<ul>
-			<li th:each="c : ${feria.carritos}" th:text="${c.nombreCarrito}"></li>
-		</ul>
+			<div class="detalle-info">
+				<p><strong>Fecha:</strong></p>
+				<p th:text="${feria.fecha}"></p>
+				<p><strong>Hora Inicio:</strong></p>
+				<p th:text="${feria.horaInicio}"></p>
+				<p><strong>Hora Fin:</strong></p>
+				<p th:text="${feria.horaFin}"></p>
+				<p><strong>Ubicación:</strong></p>
+				<p th:text="${feria.ubicacion}"></p>
+				<p><strong>Gastos:</strong></p>
+				<p th:text="${feria.gastos}"></p>
+			</div>
 
-		<h3>Entretenimientos</h3>
-		<ul>
-			<li th:each="e : ${feria.entretenimientos}">
-				<span th:text="${e.nombre}"></span> - $ <span th:text="${e.precio}"></span> (<span
-					th:text="${e.horaInicio}"
-				></span>
-				a <span th:text="${e.horaFin}"></span>)
-			</li>
-		</ul>
+			<div class="detalle-lista">
+				<h3>Feriantes</h3>
+				<ul>
+					<li th:each="f : ${feria.feriantes}" th:text="${f.nombreFeriante}"></li>
+				</ul>
 
-		<a th:href="@{/ferias}">Volver</a>
+				<h3>Carritos</h3>
+				<ul>
+					<li th:each="c : ${feria.carritos}" th:text="${c.nombreCarrito}"></li>
+				</ul>
+
+				<h3>Entretenimientos</h3>
+				<ul>
+					<li th:each="e : ${feria.entretenimientos}">
+						<span th:text="${e.nombre}"></span> - $<span th:text="${e.precio}"></span>
+						(<span th:text="${e.horaInicio}"></span> a
+						<span th:text="${e.horaFin}"></span>)
+					</li>
+				</ul>
+			</div>
+
+			<div class="detalle-acciones">
+				<a class="btn-cancel" th:href="@{/ferias}">Volver</a>
+			</div>
+		</div>
 	</body>
 </html>

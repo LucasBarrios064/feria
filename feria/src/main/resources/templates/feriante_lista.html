@@ -30,7 +30,11 @@
 					<td>
 						<a th:href="@{/feriantes/detalle/{id}(id=${feriante.id})}">👁️ Ver</a>
 						<a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}"> ✏️Editar</a>
-						<a th:href="@{/feriantes/eliminar/{id}(id=${feriante.id})}">❌Eliminar</a>
+						<a
+							th:href="@{/feriantes/eliminar/{id}(id=${feriante.id})}"
+							onclick="return confirm('¿Eliminar este Feriante?');"
+							>❌Eliminar</a
+						>
 					</td>
 				</tr>
 			</tbody>

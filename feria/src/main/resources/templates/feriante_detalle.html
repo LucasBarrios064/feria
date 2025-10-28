@@ -3,40 +3,43 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Detalle Feriante</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
-		<h1>Detalle del Feriante</h1>
-		<p><strong>ID:</strong> <span th:text="${feriante.id}"></span></p>
-		<p>
-			<strong>Nombre:</strong>
-			<span th:text="${feriante.nombreFeriante}"></span>
-		</p>
-		<p>
-			<strong>Apellido:</strong>
-			<span th:text="${feriante.apellidoFeriante}"></span>
-		</p>
-		<p><strong>DNI:</strong> <span th:text="${feriante.dniFeriante}"></span></p>
-		<p>
-			<strong>Celular:</strong>
-			<span th:text="${feriante.celularFeriante}"></span>
-		</p>
-		<p><strong>Email:</strong> <span th:text="${feriante.emailFeriante}"></span></p>
-		<p>
-			<strong>Emprendimiento:</strong>
-			<span th:text="${feriante.emprendimiento}"></span>
-		</p>
-		<p><strong>Categoría:</strong> <span th:text="${feriante.categoria}"></span></p>
-		<p>
-			<strong>Comité:</strong>
-			<span th:text="${feriante.comite ? 'Sí' : 'No'}"></span>
-		</p>
-		<p>
-			<strong>Puesto asignado:</strong>
-			<span th:text="${feriante.puesto ? 'Sí' : 'No'}"></span>
-		</p>
 
-		<a th:href="@{/feriantes}">Volver al listado</a>
-		<a th:href="@{/feriantes/editar/{id}(id=${feriante.id})}">Editar</a>
+		<div class="detalle-container">
+			<h1>Detalle del Feriante</h1>
+
+			<div class="detalle-info">
+				<p><strong>ID:</strong></p>
+				<p th:text="${feriante.id}"></p>
+				<p><strong>Nombre:</strong></p>
+				<p th:text="${feriante.nombreFeriante}"></p>
+				<p><strong>Apellido:</strong></p>
+				<p th:text="${feriante.apellidoFeriante}"></p>
+				<p><strong>DNI:</strong></p>
+				<p th:text="${feriante.dniFeriante}"></p>
+				<p><strong>Celular:</strong></p>
+				<p th:text="${feriante.celularFeriante}"></p>
+				<p><strong>Email:</strong></p>
+				<p th:text="${feriante.emailFeriante}"></p>
+				<p><strong>Emprendimiento:</strong></p>
+				<p th:text="${feriante.emprendimiento}"></p>
+				<p><strong>Categoría:</strong></p>
+				<p th:text="${feriante.categoria}"></p>
+				<p><strong>Comité:</strong></p>
+				<p th:text="${feriante.comite ? 'Sí' : 'No'}"></p>
+				<p><strong>Puesto Asignado:</strong></p>
+				<p th:text="${feriante.puesto ? 'Sí' : 'No'}"></p>
+			</div>
+
+			<div class="detalle-acciones">
+				<a class="btn-cancel" th:href="@{/feriantes}">Volver</a>
+				<a class="btn-save" th:href="@{/feriantes/editar/{id}(id=${feriante.id})}"
+					>Editar</a
+				>
+			</div>
+		</div>
 	</body>
 </html>

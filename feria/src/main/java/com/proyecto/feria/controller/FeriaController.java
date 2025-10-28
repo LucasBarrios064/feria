@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/ferias")
@@ -89,4 +90,23 @@ public class FeriaController {
         feriaService.eliminarFeria(id);
         return "redirect:/ferias";
     }
+
+    @GetMapping("/calendario")
+    public String verCalendario() {
+        return "calendario";
+    }
+
+    @GetMapping("/api/eventos")
+    @ResponseBody
+    public List<Map<String, Object>> obtenerEventos() {
+        return feriaService.listarFerias().stream().map(feria -> {
+            Map<String, Object> evento = new HashMap<>();
+            evento.put("id", feria.getId());
+            evento.put("title", feria.getTitulo());
+            evento.put("start", feria.getFecha() + "T" + feria.getHoraInicio());
+            evento.put("end", feria.getFecha() + "T" + feria.getHoraFin());
+            return evento;
+        }).collect(Collectors.toList());
+    }
+
 }

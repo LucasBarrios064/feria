@@ -3,56 +3,47 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Detalle del Carrito</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
+	<body class="BodyFL">
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 
-		<h1>Detalle del Carrito</h1>
+		<div class="detalle-container">
+			<h1>Detalle del Carrito</h1>
 
-		<p><strong>ID:</strong> <span th:text="${carrito.id}"></span></p>
-		<p><strong>Nombre:</strong> <span th:text="${carrito.nombreCarrito}"></span></p>
-		<p>
-			<strong>Apellido:</strong>
-			<span th:text="${carrito.apellidoCarrito}"></span>
-		</p>
-		<p><strong>DNI:</strong> <span th:text="${carrito.dniCarrito}"></span></p>
-		<p>
-			<strong>Celular:</strong>
-			<span th:text="${carrito.celularCarrito}"></span>
-		</p>
-		<p><strong>Email:</strong> <span th:text="${carrito.emailCarrito}"></span></p>
-		<p>
-			<strong>Emprendimiento:</strong>
-			<span th:text="${carrito.emprendimiento}"></span>
-		</p>
-		<p>
-			<strong>Descripción:</strong>
-			<span th:text="${carrito.descripcion}"></span>
-		</p>
+			<div class="detalle-info">
+				<p><strong>ID:</strong></p>
+				<p th:text="${carrito.id}"></p>
+				<p><strong>Nombre:</strong></p>
+				<p th:text="${carrito.nombreCarrito}"></p>
+				<p><strong>Apellido:</strong></p>
+				<p th:text="${carrito.apellidoCarrito}"></p>
+				<p><strong>DNI:</strong></p>
+				<p th:text="${carrito.dniCarrito}"></p>
+				<p><strong>Celular:</strong></p>
+				<p th:text="${carrito.celularCarrito}"></p>
+				<p><strong>Email:</strong></p>
+				<p th:text="${carrito.emailCarrito}"></p>
+				<p><strong>Emprendimiento:</strong></p>
+				<p th:text="${carrito.emprendimiento}"></p>
+				<p><strong>Descripción:</strong></p>
+				<p th:text="${carrito.descripcion}"></p>
+				<p><strong>Agua:</strong></p>
+				<p th:text="${carrito.agua ? 'Sí' : 'No'}"></p>
+				<p><strong>Energía eléctrica:</strong></p>
+				<p th:text="${carrito.eElectrica ? 'Sí' : 'No'}"></p>
+				<p><strong>Gas:</strong></p>
+				<p th:text="${carrito.gas ? 'Sí' : 'No'}"></p>
+				<p><strong>Libreta Sanitaria:</strong></p>
+				<p th:text="${carrito.libretaS}"></p>
+				<p><strong>Habilitación Municipal:</strong></p>
+				<p th:text="${carrito.habilitacionM}"></p>
+			</div>
 
-		<p>
-			<strong>Agua:</strong>
-			<span th:text="${carrito.agua ? 'Sí' : 'No'}"></span>
-		</p>
-		<p>
-			<strong>Energía eléctrica:</strong>
-			<span th:text="${carrito.eElectrica ? 'Sí' : 'No'}"></span>
-		</p>
-		<p>
-			<strong>Gas:</strong>
-			<span th:text="${carrito.gas ? 'Sí' : 'No'}"></span>
-		</p>
-		<p>
-			<strong>Libreta Sanitaria:</strong>
-			<span th:text="${carrito.libretaS}"></span>
-		</p>
-		<p>
-			<strong>Habilitación Municipal:</strong>
-			<span th:text="${carrito.habilitacionM}"></span>
-		</p>
-
-		<br />
-		<a th:href="@{/carritos}">Volver al listado</a>
-		<a th:href="@{/carritos/editar/{id}(id=${carrito.id})}">Editar</a>
+			<div class="detalle-acciones">
+				<a class="btn-cancel" th:href="@{/carritos}">Volver</a>
+				<a class="btn-save" th:href="@{/carritos/editar/{id}(id=${carrito.id})}">Editar</a>
+			</div>
+		</div>
 	</body>
 </html>

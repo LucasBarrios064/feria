@@ -67,4 +67,8 @@ public class FeriaService {
                 .collect(Collectors.toList());
     }
 
+    public List<Feria> ultimasFerias() {
+        return feriaRepo.findTop3ByOrderByIdDesc();
+    }
+
 }

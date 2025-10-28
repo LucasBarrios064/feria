@@ -3,61 +3,69 @@
 	<head>
 		<meta charset="UTF-8" />
 		<title>Resultado del Informe</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
-		<h1>Informe de Ferias</h1>
 
-		<h3
-			th:text="'Desde: ' + ${#temporals.format(fechaDesde, 'dd/MM/yyyy')} + '  Hasta: ' + ${#temporals.format(fechaHasta, 'dd/MM/yyyy')}"
-		></h3>
+	<body class="BodyFL">
+		<nav th:replace="fragments/navbar :: navbar"></nav>
 
-		<table border="1" cellpadding="8">
-			<tr>
-				<th>Total de ferias</th>
-				<td th:text="${totalFerias}"></td>
-			</tr>
-			<tr>
-				<th>Participantes totales</th>
-				<td th:text="${totalParticipantes}"></td>
-			</tr>
-			<tr>
-				<th>Promedio de participantes por feria</th>
-				<td th:text="${promedioParticipantes}"></td>
-			</tr>
-			<tr>
-				<th>Gasto total en ferias</th>
-				<td th:text="${gastoTotal} + ' $'"></td>
-			</tr>
-			<tr>
-				<th>Gasto promedio por feria</th>
-				<td th:text="${gastoPromedio} + ' $'"></td>
-			</tr>
-		</table>
+		<div class="form-container">
+			<h1 class="form-title">Informe de Ferias</h1>
 
-		<br />
+			<h3
+				class="form-subtitle"
+				th:text="'Desde: ' + ${#temporals.format(fechaDesde, 'dd/MM/yyyy')} + '  Hasta: ' + ${#temporals.format(fechaHasta, 'dd/MM/yyyy')}"
+			></h3>
 
-		<section>
-			<h2>Ranking de Feriantes</h2>
-			<table>
-				<thead>
-					<tr>
-						<th>#</th>
-						<th>Nombre del Feriante</th>
-						<th>Participaciones</th>
-						<th>% Asistencia</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="data, iter : ${rankingFeriantes}">
-						<td th:text="${iter.index + 1}"></td>
-						<td th:text="${data.feriante.nombreFeriante}"></td>
-						<td th:text="${data.participaciones}"></td>
-						<td th:text="${data.porcentaje + '%'}"></td>
-					</tr>
-				</tbody>
+			<table class="styled-table">
+				<tr>
+					<th>Total de ferias</th>
+					<td th:text="${totalFerias}"></td>
+				</tr>
+				<tr>
+					<th>Participantes totales</th>
+					<td th:text="${totalParticipantes}"></td>
+				</tr>
+				<tr>
+					<th>Promedio de participantes por feria</th>
+					<td th:text="${promedioParticipantes}"></td>
+				</tr>
+				<tr>
+					<th>Gasto total en ferias</th>
+					<td th:text="${gastoTotal} + ' $'"></td>
+				</tr>
+				<tr>
+					<th>Gasto promedio por feria</th>
+					<td th:text="${gastoPromedio} + ' $'"></td>
+				</tr>
 			</table>
-		</section>
-		<br />
-		<a th:href="@{/informes}">Volver</a>
+
+			<section class="ranking-section">
+				<h2 class="form-subtitle">Ranking de Feriantes</h2>
+
+				<table class="styled-table">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Nombre del Feriante</th>
+							<th>Participaciones</th>
+							<th>% Asistencia</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="data, iter : ${rankingFeriantes}">
+							<td th:text="${iter.index + 1}"></td>
+							<td th:text="${data.feriante.nombreFeriante}"></td>
+							<td th:text="${data.participaciones}"></td>
+							<td th:text="${data.porcentaje + '%'}"></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<div class="btn-container separar">
+				<a class="btn-cancel" th:href="@{/informes}">Volver</a>
+			</div>
+		</div>
 	</body>
 </html>

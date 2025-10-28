@@ -6,38 +6,49 @@
 		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
 	<body class="BodyFL">
-		<nav>
-			<div class="navbar">
+		<nav class="navbarMP">
+			<div class="navbarMP-content">
 				<p>
 					Sesión iniciada como:
 					<span th:text="${session.usuarioLogueado.nombreUsuario}">Invitado</span>
 				</p>
-				<a href="/logout">Cerrar sesión</a>
+				<a class="logoutBtn" href="/logout">Cerrar sesión</a>
 			</div>
 		</nav>
-		<h1>Bienvenido, <span th:text="${usuario.nombreUsuario}">Usuario</span>!</h1>
-		<li>
-			<ul>
-				<a th:href="@{/feriantes}">Gestion Feriantes</a>
-			</ul>
-			<ul>
-				<a th:href="@{/carritos}">Gestion Carritos</a>
-			</ul>
-			<ul>
-				<a th:href="@{/comite}">Gestion Comite</a>
-			</ul>
-			<ul>
-				<a th:href="@{/documentos/listar}">Mis Documentos</a>
-			</ul>
-			<ul>
-				<a th:href="@{/mensajes}">Mensajes</a>
-			</ul>
-			<ul>
-				<a th:href="@{/ferias}">Gestion Ferias</a>
-			</ul>
-		</li>
-		<div class="contenido">
-			<h3>Selecciona una opción del menú</h3>
-		</div>
+
+		<h1 class="tituloMP">
+			Bienvenido, <span th:text="${usuario.nombreUsuario}">Usuario</span>!
+		</h1>
+
+		<ul class="menuMP">
+			<li><a th:href="@{/feriantes}">Gestión Feriantes</a></li>
+			<li><a th:href="@{/carritos}">Gestión Carritos</a></li>
+			<li><a th:href="@{/comite}">Gestión Comité</a></li>
+			<li><a th:href="@{/documentos/listar}">Mis Documentos</a></li>
+			<li><a th:href="@{/mensajes}">Mensajes</a></li>
+			<li><a th:href="@{/ferias}">Gestión Ferias</a></li>
+			<li><a th:href="@{/ferias/calendario}">Calendario</a></li>
+		</ul>
+
+		<section class="ultimasMP">
+			<h2>Últimas Ferias</h2>
+
+			<div th:if="${ultimasFerias != null and !ultimasFerias.isEmpty()}">
+				<ul>
+					<li th:each="feria : ${ultimasFerias}">
+						<strong th:text="${feria.titulo}"></strong> -
+						<span th:text="${feria.ubicacion}"></span> |
+						<span th:text="${#temporals.format(feria.fecha, 'dd/MM/yyyy')}"></span>
+						<a class="linkVerFeria" th:href="@{/ferias/detalle/{id}(id=${feria.id})}">
+							Ver más
+						</a>
+					</li>
+				</ul>
+			</div>
+
+			<p class="noFerias" th:if="${ultimasFerias == null or ultimasFerias.isEmpty()}">
+				No hay ferias recientes.
+			</p>
+		</section>
 	</body>
 </html>

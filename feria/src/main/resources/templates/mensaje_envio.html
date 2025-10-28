@@ -8,46 +8,72 @@
 	<body class="BodyFL">
 		<div class="container">
 			<nav th:replace="fragments/navbar :: navbar"></nav>
-			<h2>Enviar Mensajes a Feriantes y Carritos</h2>
 
-			<form th:action="@{/mensajes}" method="get">
-				<input
-					type="text"
-					name="filtro"
-					placeholder="Buscar por nombre, apellido o DNI"
-					th:value="${filtro}"
-				/>
-				<button type="submit">Buscar</button>
-			</form>
+			<div class="form-container">
+				<h2 class="form-title">Enviar Mensajes a Feriantes y Carritos</h2>
 
-			<form th:action="@{/mensajes/enviar}" method="post">
-				<h3>Opciones de envío</h3>
-				<label><input type="checkbox" name="enviarEmail" /> Email</label>
-				<label><input type="checkbox" name="enviarSms" /> SMS</label>
+				<!-- Form de filtro de búsqueda -->
+				<form th:action="@{/mensajes}" method="get" class="form">
+					<input
+						class="input-field"
+						type="text"
+						name="filtro"
+						placeholder="Buscar por nombre, apellido o DNI"
+						th:value="${filtro}"
+					/>
+					<button class="btn-submit" type="submit">Buscar</button>
+				</form>
 
-				<h3>Mensaje</h3>
-				<textarea name="mensaje" rows="4" cols="50" required></textarea>
+				<!-- Form principal -->
+				<form th:action="@{/mensajes/enviar}" method="post" class="form">
+					<h3 class="form-subtitle">Opciones de envío</h3>
+					<div class="checkbox-group">
+						<label class="checkbox-item">
+							<input type="checkbox" name="enviarEmail" />
+							Email
+						</label>
+						<label class="checkbox-item">
+							<input type="checkbox" name="enviarSms" />
+							SMS
+						</label>
+					</div>
 
-				<div>
-					<button type="submit">Enviar Mensajes</button>
-				</div>
+					<h3 class="form-subtitle">Mensaje</h3>
+					<textarea class="textarea-field" name="mensaje" rows="4" required></textarea>
 
-				<h3>Feriantes</h3>
-				<div th:each="f : ${feriantes}">
-					<input type="checkbox" name="feriantesSeleccionados" th:value="${f.id}" />
-					<span
-						th:text="${f.nombreFeriante + ' ' + f.apellidoFeriante + ' (' + f.dniFeriante + ')' + ' | Cel: ' + f.celularFeriante + ' | Email: ' + f.emailFeriante}"
-					></span>
-				</div>
+					<div class="btn-container">
+						<button class="btn-submit" type="submit">Enviar Mensajes</button>
+					</div>
 
-				<h3>Carritos</h3>
-				<div th:each="c : ${carritos}">
-					<input type="checkbox" name="carritosSeleccionados" th:value="${c.id}" />
-					<span
-						th:text="${c.nombreCarrito + ' ' + c.apellidoCarrito + ' (' + c.dniCarrito + ')' + ' | Cel: ' + c.celularCarrito + ' | Email: ' + c.emailCarrito}"
-					></span>
-				</div>
-			</form>
+					<h3 class="form-subtitle">Feriantes</h3>
+					<div class="checkbox-group" th:each="f : ${feriantes}">
+						<label class="checkbox-item">
+							<input
+								type="checkbox"
+								name="feriantesSeleccionados"
+								th:value="${f.id}"
+							/>
+							<span
+								th:text="${f.nombreFeriante + ' ' + f.apellidoFeriante + ' (' + f.dniFeriante + ')' + ' | Cel: ' + f.celularFeriante + ' | Email: ' + f.emailFeriante}"
+							></span>
+						</label>
+					</div>
+
+					<h3 class="form-subtitle">Carritos</h3>
+					<div class="checkbox-group" th:each="c : ${carritos}">
+						<label class="checkbox-item">
+							<input
+								type="checkbox"
+								name="carritosSeleccionados"
+								th:value="${c.id}"
+							/>
+							<span
+								th:text="${c.nombreCarrito + ' ' + c.apellidoCarrito + ' (' + c.dniCarrito + ')' + ' | Cel: ' + c.celularCarrito + ' | Email: ' + c.emailCarrito}"
+							></span>
+						</label>
+					</div>
+				</form>
+			</div>
 		</div>
 	</body>
 </html>

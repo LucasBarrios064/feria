@@ -1,7 +1,12 @@
 package com.proyecto.feria.controller;
 
+import com.proyecto.feria.Model.Feria;
 import com.proyecto.feria.Model.Usuario;
 import com.proyecto.feria.service.UsuarioService;
+import com.proyecto.feria.service.FeriaService;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,6 +17,8 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class LoginController {
 
+    @Autowired
+    private FeriaService feriaService;
     @Autowired
     private UsuarioService usuarioService;
 
@@ -53,6 +60,8 @@ public class LoginController {
     public String inicio(Model model, HttpSession session) {
         Usuario usuario = (Usuario) session.getAttribute("usuarioLogueado");
         model.addAttribute("usuario", usuario);
+        List<Feria> ultimasFerias = feriaService.ultimasFerias();
+        model.addAttribute("ultimasFerias", ultimasFerias);
         return "inicio";
     }
 

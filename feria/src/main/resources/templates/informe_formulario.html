@@ -2,21 +2,28 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Generar Informe</title>
+		<title>Informe de Ferias</title>
+		<link rel="stylesheet" th:href="@{/css/style.css}" />
 	</head>
-	<body>
-		<h1>Generar Informe de Ferias</h1>
 
-		<form th:action="@{/informes/generar}" method="post">
-			<label>Desde:</label>
-			<input type="date" name="fechaDesde" required />
-			<br />
-			<label>Hasta:</label>
-			<input type="date" name="fechaHasta" required />
-			<br /><br />
-			<button type="submit">Generar Informe</button>
-		</form>
+	<body class="BodyFL">
+		<nav th:replace="fragments/navbar :: navbar"></nav>
 
-		<a th:href="@{/ferias}">Volver</a>
+		<div class="form-container">
+			<h1>Generar Informe de Ferias</h1>
+
+			<form th:action="@{/informes/generar}" method="post" class="form-box">
+				<label>Desde:</label>
+				<input type="date" name="fechaDesde" required />
+
+				<label>Hasta:</label>
+				<input type="date" name="fechaHasta" required />
+
+				<div class="form-actions">
+					<button type="submit" class="btn-save">Generar</button>
+					<a th:href="@{/ferias}" class="btn-cancel">Volver</a>
+				</div>
+			</form>
+		</div>
 	</body>
 </html>

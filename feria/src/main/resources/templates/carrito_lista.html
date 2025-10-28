@@ -30,7 +30,11 @@
 					<td>
 						<a th:href="@{/carritos/detalle/{id}(id=${carrito.id})}">👁️ Ver</a>
 						<a th:href="@{/carritos/editar/{id}(id=${carrito.id})}"> ✏️Editar</a>
-						<a th:href="@{/carritos/eliminar/{id}(id=${carrito.id})}">❌Eliminar</a>
+						<a
+							th:href="@{/carritos/eliminar/{id}(id=${carrito.id})}"
+							onclick="return confirm('¿Eliminar este carrito?');"
+							>❌Eliminar</a
+						>
 					</td>
 				</tr>
 			</tbody>

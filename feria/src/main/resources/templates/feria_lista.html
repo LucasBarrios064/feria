@@ -9,7 +9,7 @@
 		<nav th:replace="fragments/navbar :: navbar"></nav>
 		<h2>Listado de Ferias</h2>
 		<a class="btnAgr" th:href="@{/ferias/nueva}">Crear nueva feria</a>
-		<a th:href="@{/informes}">Generar Informe</a>
+		<a class="btnAgr" th:href="@{/informes}">Generar Informe</a>
 		<table border="1">
 			<tr>
 				<th>Título</th>
@@ -22,13 +22,13 @@
 				<td th:text="${f.fecha}"></td>
 				<td th:text="${f.ubicacion}"></td>
 				<td class="botones">
+					<a th:href="@{/ferias/detalle/{id}(id=${f.id})}">👁️ Ver</a>
+					<a th:href="@{/ferias/editar/{id}(id=${f.id})}"> ✏️Editar</a>
 					<a
 						th:href="@{/ferias/eliminar/{id}(id=${f.id})}"
 						onclick="return confirm('¿Eliminar esta feria?');"
 						>Eliminar</a
 					>
-					<a th:href="@{/ferias/detalle/{id}(id=${f.id})}">👁️ Ver</a>
-					<a th:href="@{/ferias/editar/{id}(id=${f.id})}"> ✏️Editar</a>
 				</td>
 			</tr>
 		</table>
