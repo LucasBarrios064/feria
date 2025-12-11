@@ -206,10 +206,8 @@
 /* ----------------- TABLA -------------------*/
 .BodyFL table {
   width: 90%;
-  max-width: 1000px;
   border-collapse: collapse;
   background: rgba(35, 121, 12, 0.93);
-  backdrop-filter: blur(10px);
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
@@ -428,6 +426,7 @@
 /* ----------------- FORMULARIO -------------------*/
 .form-container {
     width: 60%;
+    max-width: 700px;
     margin: 60px auto;
     background: rgba(35, 121, 12, 0.93);
     padding: 25px;
@@ -437,14 +436,16 @@
 
 /* CAJA DEL FORM */
 .form-box label {
-    font-weight: 600;
-    display: block;
-    margin: 8px 0 3px 0;
+  font-weight: 600;
+  display: block;
+  margin: 8px 0 3px 0;
 }
+
 .form-box input,
 .form-box select,
 .form-box textarea {
     width: 100%;
+    max-width: 400px;
     padding: 9px;
     border-radius: 6px;
     border: 1px solid #bfbfbf;
