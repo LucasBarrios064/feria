@@ -53,7 +53,7 @@ src/main/resources
 ├── templates/    # vistas Thymeleaf
 └── static/       # estilos, imágenes y otros recursos
 ```
-docs/img/diagrama-de-clases.png
+![Diagrama de clasese](docs/imgs/diagrama-de-clases.png)
 
 ## Capturas
 
