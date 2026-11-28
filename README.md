@@ -53,14 +53,14 @@ src/main/resources
 ├── templates/    # vistas Thymeleaf
 └── static/       # estilos, imágenes y otros recursos
 ```
-
+docs/img/diagrama-de-clases.png
 
 ## Capturas
 
-![Panel de inicio](docs/img/inicio.png)
-![Gestión de ferias](docs/img/ferias.png)
-![Informe de ferias](docs/img/informe.png)
-![Calendario](docs/img/calendario.png)
+![Panel de inicio](docs/imgs/inicio.png)
+![Gestión de ferias](docs/imgs/ferias.png)
+![Informe de ferias](docs/imgs/informe.png)
+![Calendario](docs/imgs/calendario.png)
 
 ## Documentación
 
