@@ -38,6 +38,11 @@ Los organizadores de la feria llevaban el control de participantes, permisos y f
 
 Todas son herramientas de código abierto, por lo que el sistema no requiere licencias.
 
+## Documentación
+
+- 📘 [Manual de usuario](docs/Manual-de-usuario.pdf): guía paso a paso de cada sección del sistema.
+
+
 ## Arquitectura
 
 El proyecto está organizado en capas:
@@ -62,9 +67,6 @@ src/main/resources
 ![Informe de ferias](docs/imgs/informe.png)
 ![Calendario](docs/imgs/calendario.png)
 
-## Documentación
-
-- 📘 [Manual de usuario](docs/Manual-de-usuario.pdf): guía paso a paso de cada sección del sistema.
 
 ## Proceso de trabajo
 
